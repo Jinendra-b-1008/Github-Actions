@@ -9,16 +9,19 @@ jobs:
       - name: "Clone the project"
         run: echo "Clone the repo in the step"
   build:
+    needs: [code]
     runs-on: ubuntu-latest
     steps:
       - name: Build the code
         run: echo "Build using the Docker in the step"
   test:
+    needs: build
     runs-on: ubuntu-latest
     steps:
       - name: Test the Code
         run: echo "Code is tested in the step"
   deploy:
+    needs: [code,build]
     runs-on: ubuntu-latest
     steps:
       - name: Deploy the code
