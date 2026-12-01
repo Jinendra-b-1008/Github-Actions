@@ -15,13 +15,13 @@ jobs:
       - name: Build the code
         run: echo "Build using the Docker in the step"
   test:
-    needs: build
+    needs: [build]
     runs-on: ubuntu-latest
     steps:
       - name: Test the Code
         run: echo "Code is tested in the step"
   deploy:
-    needs: [code,build]
+    needs: [code,build,test]
     runs-on: ubuntu-latest
     steps:
       - name: Deploy the code
