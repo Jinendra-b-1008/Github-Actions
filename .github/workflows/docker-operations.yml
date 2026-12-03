@@ -1,0 +1,19 @@
+name: Frontend CI with Docker
+
+on:
+  push:
+  branch: [master]
+
+jobs:
+  Docker-setup:
+    runs-on: ubuntu-latest  
+    steps:
+      - name: Git Checkout
+        uses: actions/checkout@v4
+
+      - name: Docker configuration
+        uses: docker/login-action@v4
+        with:
+          username:${{ vars.DOCKERHUB_USERNAME }}
+          password:${{ secrets.DOCKERHUB_TOKEN }}
+  
