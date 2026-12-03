@@ -10,3 +10,6 @@ jobs:
     steps:
       - name: Clone the code
         uses: actions/checkout@v7
+
+      - name: Istall Lint
+        run: pip install ruff
