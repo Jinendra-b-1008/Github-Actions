@@ -13,3 +13,6 @@ jobs:
 
       - name: Istall Lint
         run: pip install ruff
+
+      - name: Check the file for linting
+        run: ruff check .
