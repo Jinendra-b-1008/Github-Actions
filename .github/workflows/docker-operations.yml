@@ -1,7 +1,7 @@
 name: Docker Stage
 on:
   push:
-    branches: [master]
+    branches: [main]
 
 jobs:
   docker:
